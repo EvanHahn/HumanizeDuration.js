@@ -8,6 +8,8 @@ const { promisify } = require("node:util");
 
 const readdir = promisify(fs.readdir);
 
+const week = 7 * 24 * 60 * 60 * 1000;
+
 /**
  * @param {string} language
  * @returns {import("../humanize-duration.js").Options}
@@ -86,7 +88,6 @@ describe("localized humanization", function () {
   it("uses the right plural form for 5 or more weeks in Croatian", function () {
     // Weeks turn into months after 4 weeks with the default units, so these
     // counts aren't covered by the definitions file.
-    const week = 7 * 24 * 60 * 60 * 1000;
     const pairs = /** @type {const} */ ([
       [5, "5 tjedana"],
       [6, "6 tjedana"],
@@ -105,6 +106,31 @@ describe("localized humanization", function () {
     for (const [count, expectedResult] of pairs) {
       assert.strictEqual(
         humanizeDuration(count * week, { language: "hr", units: ["w"] }),
+        expectedResult
+      );
+    }
+  });
+
+  it("uses the right plural form for 5 or more weeks in Slovenian", function () {
+    // Weeks turn into months after 4 weeks with the default units, so these
+    // counts aren't covered by the definitions file.
+    const pairs = /** @type {const} */ ([
+      [5, "5 tednov"],
+      [11, "11 tednov"],
+      [12, "12 tednov"],
+      [13, "13 tednov"],
+      [21, "21 tednov"],
+      [22, "22 tednov"],
+      [23, "23 tednov"],
+      [101, "101 teden"],
+      [102, "102 tedna"],
+      [103, "103 tedne"],
+      [111, "111 tednov"],
+    ]);
+
+    for (const [count, expectedResult] of pairs) {
+      assert.strictEqual(
+        humanizeDuration(count * week, { language: "sl", units: ["w"] }),
         expectedResult
       );
     }
