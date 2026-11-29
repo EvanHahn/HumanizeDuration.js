@@ -41,7 +41,7 @@
     "Mradul Singh (https://github.com/bardrop)",
     "zzoraemon043 (https://github.com/zzoraemon043)"
   ],
-  "version": "3.36.0",
+  "version": "3.36.1",
   "description": "Convert millisecond durations to English and many other languages.",
   "main": "humanize-duration.js",
   "homepage": "https://github.com/EvanHahn/HumanizeDuration.js",
