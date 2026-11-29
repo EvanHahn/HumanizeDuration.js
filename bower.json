@@ -60,6 +60,6 @@
   "ignore": ["**/.*", "node_modules", "bower_components", "test", "tests"],
   "repository": {
     "type": "git",
-    "url": "https://github.com/EvanHahn/HumanizeDuration.js.git"
+    "url": "git+https://github.com/EvanHahn/HumanizeDuration.js.git"
   }
 }
