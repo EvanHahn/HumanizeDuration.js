@@ -83,7 +83,7 @@ describe("localized humanization", function () {
     }
   });
 
-  it("Croatian uses the right plural form for 5 or more weeks", function () {
+  it("uses the right plural form for 5 or more weeks in Croatian", function () {
     // Weeks turn into months after 4 weeks with the default units, so these
     // counts aren't covered by the definitions file.
     const week = 7 * 24 * 60 * 60 * 1000;
