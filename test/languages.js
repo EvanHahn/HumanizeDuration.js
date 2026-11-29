@@ -82,15 +82,12 @@ describe("localized humanization", function () {
       }
     }
   });
-});
 
-describe("Croatian", function () {
-  // Weeks turn into months after 4 weeks with the default units, so these
-  // counts aren't covered by the definitions file.
-  it("uses the right plural form for 5 or more weeks", function () {
+  it("Croatian uses the right plural form for 5 or more weeks", function () {
+    // Weeks turn into months after 4 weeks with the default units, so these
+    // counts aren't covered by the definitions file.
     const week = 7 * 24 * 60 * 60 * 1000;
-    /** @type {Array<[number, string]>} */
-    const pairs = [
+    const pairs = /** @type {const} */ ([
       [5, "5 tjedana"],
       [6, "6 tjedana"],
       [10, "10 tjedana"],
@@ -103,7 +100,7 @@ describe("Croatian", function () {
       [25, "25 tjedana"],
       [111, "111 tjedana"],
       [112, "112 tjedana"],
-    ];
+    ]);
 
     for (const [count, expectedResult] of pairs) {
       assert.strictEqual(
