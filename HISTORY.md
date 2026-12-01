@@ -1,6 +1,6 @@
 # Unreleased
 
-- fix: hide units truncated to 0 with `maxDecimalPoints` (see [#0000](https://github.com/EvanHahn/HumanizeDuration.js/pull/0000))
+- fix: hide units truncated to 0 with `maxDecimalPoints` (see [#251](https://github.com/EvanHahn/HumanizeDuration.js/pull/251))
 
 # 3.36.1 / 2026-11-28
 
