@@ -1,3 +1,7 @@
+# Unreleased
+
+- fix: hide units truncated to 0 with `maxDecimalPoints` (see [#0000](https://github.com/EvanHahn/HumanizeDuration.js/pull/0000))
+
 # 3.36.1 / 2026-11-28
 
 - fix: Croatian uses the right plural form for counts such as 12, 21, and 22 (see [#244](https://github.com/EvanHahn/HumanizeDuration.js/pull/244))
