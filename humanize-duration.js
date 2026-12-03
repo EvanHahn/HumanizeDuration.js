@@ -1210,7 +1210,7 @@
       if (Math.floor(c) !== c) {
         return 1;
       }
-      if (c % 10 >= 2 && c % 10 <= 4 && c % 100 < 10) {
+      if (c >= 2 && c <= 4) {
         return 2;
       }
       return 3;
