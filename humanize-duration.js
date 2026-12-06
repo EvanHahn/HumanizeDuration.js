@@ -1519,6 +1519,19 @@
     function formatPieces(pieces, options) {
       var language = getLanguage(options);
 
+      // Like other pieces with a count of 0, pieces truncated to 0 aren't shown
+      var maxDecimalPoints = options.maxDecimalPoints;
+      if (maxDecimalPoints !== void 0) {
+        pieces = pieces.filter(function (piece) {
+          return (
+            truncateCount(
+              piece.unitCount,
+              /** @type {number} */ (maxDecimalPoints)
+            ) !== 0
+          );
+        });
+      }
+
       if (!pieces.length) {
         var units = options.units;
         var smallestUnitName = units[units.length - 1];

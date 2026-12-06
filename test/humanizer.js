@@ -172,6 +172,17 @@ describe("humanizer", function () {
     assert.strictEqual(h(7999), "7.999 seconds");
   });
 
+  it('hides units truncated to 0 with "maxDecimalPoints"', function () {
+    const h = humanizer({ units: ["h", "m"], maxDecimalPoints: 1 });
+
+    assert.strictEqual(h(3600100), "1 hour");
+    assert.strictEqual(
+      h(3603000, { maxDecimalPoints: 2 }),
+      "1 hour, 0.05 minutes"
+    );
+    assert.strictEqual(h(100, { units: ["m"] }), "0 minutes");
+  });
+
   it('preserves decimal digits when truncating with "maxDecimalPoints"', function () {
     const h = humanizer({ units: ["s"], maxDecimalPoints: 2 });
 
