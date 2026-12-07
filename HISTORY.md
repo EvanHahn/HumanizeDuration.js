@@ -2,6 +2,7 @@
 
 - fix: Croatian uses the right plural form for counts such as 12, 21, and 22 (see [#244](https://github.com/EvanHahn/HumanizeDuration.js/pull/244))
 - fix: Slovenian uses the right plural form for counts such as 11, 12, 13, 21, and 22 (see [#248](https://github.com/EvanHahn/HumanizeDuration.js/pull/248))
+- fix: Icelandic uses the singular for counts ending in 1 except 11, such as 21 and 101 (see [#250](https://github.com/EvanHahn/HumanizeDuration.js/pull/250))
 
 # 3.36.0 / 2026-11-25
 

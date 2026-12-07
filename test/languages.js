@@ -135,4 +135,29 @@ describe("localized humanization", function () {
       );
     }
   });
+
+  it("uses the singular for counts ending in 1 except 11 in Icelandic", function () {
+    // Days and weeks turn into larger units with the default units, so these
+    // counts aren't covered by the definitions file.
+    const pairs = /** @type {const} */ ([
+      [11, "d", "11 dagar"],
+      [21, "d", "21 dagur"],
+      [22, "d", "22 dagar"],
+      [31, "d", "31 dagur"],
+      [111, "d", "111 dagar"],
+      [121, "d", "121 dagur"],
+      [11, "w", "11 vikur"],
+      [21, "w", "21 vika"],
+      [22, "w", "22 vikur"],
+      [101, "w", "101 vika"],
+    ]);
+
+    for (const [count, unit, expectedResult] of pairs) {
+      const ms = count * (unit === "w" ? week : week / 7);
+      assert.strictEqual(
+        humanizeDuration(ms, { language: "is", units: [unit] }),
+        expectedResult
+      );
+    }
+  });
 });

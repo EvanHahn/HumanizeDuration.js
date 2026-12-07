@@ -453,15 +453,31 @@
         "detik",
         "milidetik"
       ),
-      is: onesLanguage(
-        ["ár", "ár"],
-        ["mánuður", "mánuðir"],
-        ["vika", "vikur"],
-        ["dagur", "dagar"],
-        ["klukkutími", "klukkutímar"],
-        ["mínúta", "mínútur"],
-        ["sekúnda", "sekúndur"],
-        ["millisekúnda", "millisekúndur"]
+      is: language(
+        function () {
+          return "ár";
+        },
+        function (c) {
+          return getLatvianForm(c) ? "mánuður" : "mánuðir";
+        },
+        function (c) {
+          return getLatvianForm(c) ? "vika" : "vikur";
+        },
+        function (c) {
+          return getLatvianForm(c) ? "dagur" : "dagar";
+        },
+        function (c) {
+          return getLatvianForm(c) ? "klukkutími" : "klukkutímar";
+        },
+        function (c) {
+          return getLatvianForm(c) ? "mínúta" : "mínútur";
+        },
+        function (c) {
+          return getLatvianForm(c) ? "sekúnda" : "sekúndur";
+        },
+        function (c) {
+          return getLatvianForm(c) ? "millisekúnda" : "millisekúndur";
+        }
       ),
       it: onesLanguage(
         ["anno", "anni"],
@@ -1238,7 +1254,7 @@
     }
 
     /**
-     * Helper function for Latvian.
+     * Helper function for Latvian and Icelandic.
      *
      * @internal
      * @param {number} c
