@@ -135,4 +135,30 @@ describe("localized humanization", function () {
       );
     }
   });
+
+  it("uses the right plural form for 5 or more weeks in Serbian", function () {
+    // Weeks turn into months after 4 weeks with the default units, so these
+    // counts aren't covered by the definitions file.
+    const pairs = /** @type {const} */ ([
+      ["sr", 5, "5 недеља"],
+      ["sr", 11, "11 недеља"],
+      ["sr", 20, "20 недеља"],
+      ["sr", 21, "21 недеља"],
+      ["sr", 22, "22 недеље"],
+      ["sr", 25, "25 недеља"],
+      ["sr_Latn", 5, "5 nedelja"],
+      ["sr_Latn", 11, "11 nedelja"],
+      ["sr_Latn", 20, "20 nedelja"],
+      ["sr_Latn", 21, "21 nedelja"],
+      ["sr_Latn", 22, "22 nedelje"],
+      ["sr_Latn", 25, "25 nedelja"],
+    ]);
+
+    for (const [language, count, expectedResult] of pairs) {
+      assert.strictEqual(
+        humanizeDuration(count * week, { language, units: ["w"] }),
+        expectedResult
+      );
+    }
+  });
 });

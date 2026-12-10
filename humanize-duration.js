@@ -733,20 +733,20 @@
         ","
       ),
       sr: slavicLanguage(
-        ["години", "година", "године"],
+        ["година", "година", "године"],
         ["месеци", "месец", "месеца"],
-        ["недељи", "недеља", "недеље"],
-        ["дани", "дан", "дана"],
+        ["недеља", "недеља", "недеље"],
+        ["дана", "дан", "дана"],
         ["сати", "сат", "сата"],
         ["минута", "минут", "минута"],
         ["секунди", "секунда", "секунде"],
         ["милисекунди", "милисекунда", "милисекунде"]
       ),
       sr_Latn: slavicLanguage(
-        ["godini", "godina", "godine"],
+        ["godina", "godina", "godine"],
         ["meseci", "mesec", "meseca"],
-        ["nedelji", "nedelja", "nedelje"],
-        ["dani", "dan", "dana"],
+        ["nedelja", "nedelja", "nedelje"],
+        ["dana", "dan", "dana"],
         ["sati", "sat", "sata"],
         ["minuta", "minut", "minuta"],
         ["sekundi", "sekunda", "sekunde"],
