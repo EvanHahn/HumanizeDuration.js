@@ -164,7 +164,7 @@
         {
           delimiter: " ﻭ ",
           _hideCountIf2: true,
-          _digitReplacements: ["۰", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
+          _digitReplacements: ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
         }
       ),
       az: language(
