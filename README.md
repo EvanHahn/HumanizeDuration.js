@@ -234,7 +234,7 @@ humanizeDuration(7999, { maxDecimalPoints: 2 });
 
 Array of ten strings to which will replace the numerals 0-9. Useful if a language uses different numerals.
 
-Default: `undefined` for most languages, `["۰", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]` for Arabic
+Default: `undefined` for most languages, `["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]` for Arabic
 
 ```js
 humanizeDuration(1234);
@@ -461,6 +461,7 @@ Lovingly made by [Evan Hahn](https://evanhahn.com/) with help from:
 - [MelnixDev](https://github.com/MelnixDev) for fixing rounding at half-unit boundaries
 - [Mradul Singh](https://github.com/bardrop) for fixing Croatian plural forms
 - [zzoraemon043](https://github.com/zzoraemon043) for fixing Slovenian plural forms
+- [fchatterji](https://github.com/fchatterji) for fixing the Arabic zero digit
 
 Licensed under the permissive [Unlicense](https://unlicense.org/). Enjoy!
 
