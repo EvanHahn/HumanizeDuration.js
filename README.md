@@ -461,6 +461,7 @@ Lovingly made by [Evan Hahn](https://evanhahn.com/) with help from:
 - [MelnixDev](https://github.com/MelnixDev) for fixing rounding at half-unit boundaries
 - [Mradul Singh](https://github.com/bardrop) for fixing Croatian plural forms
 - [zzoraemon043](https://github.com/zzoraemon043) for fixing Slovenian plural forms
+- [Shaurya Kesarwani](https://github.com/shaurya703) for fixing Bulgarian and Macedonian plural forms
 
 Licensed under the permissive [Unlicense](https://unlicense.org/). Enjoy!
 
