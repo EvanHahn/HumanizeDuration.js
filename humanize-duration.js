@@ -178,15 +178,16 @@
         "millisaniyə",
         ","
       ),
-      bg: slavicLanguage(
-        ["години", "година", "години"],
-        ["месеца", "месец", "месеца"],
-        ["седмици", "седмица", "седмици"],
-        ["дни", "ден", "дни"],
-        ["часа", "час", "часа"],
-        ["минути", "минута", "минути"],
-        ["секунди", "секунда", "секунди"],
-        ["милисекунди", "милисекунда", "милисекунди"]
+      bg: onesLanguage(
+        ["година", "години"],
+        ["месец", "месеца"],
+        ["седмица", "седмици"],
+        ["ден", "дни"],
+        ["час", "часа"],
+        ["минута", "минути"],
+        ["секунда", "секунди"],
+        ["милисекунда", "милисекунди"],
+        ","
       ),
       bn: language(
         "বছর",
@@ -576,15 +577,15 @@
         },
         ","
       ),
-      mk: onesLanguage(
-        ["година", "години"],
-        ["месец", "месеци"],
-        ["недела", "недели"],
-        ["ден", "дена"],
-        ["час", "часа"],
-        ["минута", "минути"],
-        ["секунда", "секунди"],
-        ["милисекунда", "милисекунди"],
+      mk: language(
+        macedonianUnit(["година", "години"]),
+        macedonianUnit(["месец", "месеци"]),
+        macedonianUnit(["недела", "недели"]),
+        macedonianUnit(["ден", "дена"]),
+        macedonianUnit(["час", "часа"]),
+        macedonianUnit(["минута", "минути"]),
+        macedonianUnit(["секунда", "секунди"]),
+        macedonianUnit(["милисекунда", "милисекунди"]),
         ","
       ),
       mn: language(
@@ -1045,6 +1046,22 @@
     function onesUnit(unit) {
       return function (c) {
         return c === 1 ? unit[0] : unit[1];
+      };
+    }
+
+    /**
+     * Macedonian uses the singular form for counts ending in 1, except those
+     * ending in 11 (such as "21 година" and "11 години").
+     *
+     * @internal
+     * @param {[string, string]} unit
+     * @returns {(c: number) => string}
+     */
+    function macedonianUnit(unit) {
+      return function (c) {
+        return Math.floor(c) === c && c % 10 === 1 && c % 100 !== 11
+          ? unit[0]
+          : unit[1];
       };
     }
 
