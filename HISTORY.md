@@ -1,3 +1,7 @@
+# Unreleased
+
+- fix: the Spanish humanizer example in the readme now shows the decimal comma that `es` uses ("19,5 horas")
+
 # 3.36.1 / 2026-11-28
 
 - fix: Croatian uses the right plural form for counts such as 12, 21, and 22 (see [#244](https://github.com/EvanHahn/HumanizeDuration.js/pull/244))
