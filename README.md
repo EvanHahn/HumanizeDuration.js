@@ -461,6 +461,7 @@ Lovingly made by [Evan Hahn](https://evanhahn.com/) with help from:
 - [MelnixDev](https://github.com/MelnixDev) for fixing rounding at half-unit boundaries
 - [Mradul Singh](https://github.com/bardrop) for fixing Croatian plural forms
 - [zzoraemon043](https://github.com/zzoraemon043) for fixing Slovenian plural forms
+- [Utkarsh Varshney](https://github.com/iutkarshvarshney) for fixing fractional months and years in Lithuanian
 
 Licensed under the permissive [Unlicense](https://unlicense.org/). Enjoy!
 
