@@ -520,11 +520,13 @@
       ),
       lt: language(
         function (c) {
+          if (Math.floor(c) !== c) return "metų";
           return c % 10 === 0 || (c % 100 >= 10 && c % 100 <= 20)
             ? "metų"
             : "metai";
         },
         function (c) {
+          if (Math.floor(c) !== c) return "mėnesio";
           return ["mėnuo", "mėnesiai", "mėnesių"][getLithuanianForm(c)];
         },
         function (c) {
