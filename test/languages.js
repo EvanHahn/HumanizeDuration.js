@@ -135,4 +135,22 @@ describe("localized humanization", function () {
       );
     }
   });
+
+  const ukrainianUnits = /** @type {const} */ ([
+    ["y", "року", "роки"],
+    ["mo", "місяця", "місяці"],
+    ["w", "тижня", "тижні"],
+    ["d", "дня", "дні"],
+    ["h", "години", "години"],
+  ]);
+
+  for (const [unit, fractional, few] of ukrainianUnits) {
+    it(`uses the right forms for Ukrainian ${unit} values`, function () {
+      const h = humanizeDuration.humanizer({ language: "uk", units: [unit] });
+      const unitMeasure = h.unitMeasures[unit];
+
+      assert.strictEqual(h(1.5 * unitMeasure), `1,5 ${fractional}`);
+      assert.strictEqual(h(2 * unitMeasure), `2 ${few}`);
+    });
+  }
 });
