@@ -784,10 +784,10 @@
         ","
       ),
       uk: slavicLanguage(
-        ["років", "рік", "роки"],
-        ["місяців", "місяць", "місяці"],
-        ["тижнів", "тиждень", "тижні"],
-        ["днів", "день", "дні"],
+        ["років", "рік", "роки", "року"],
+        ["місяців", "місяць", "місяці", "місяця"],
+        ["тижнів", "тиждень", "тижні", "тижня"],
+        ["днів", "день", "дні", "дня"],
         ["годин", "година", "години"],
         ["хвилин", "хвилина", "хвилини"],
         ["секунд", "секунда", "секунди"],
@@ -1105,13 +1105,18 @@
 
     /**
      * @internal
-     * @param {[string, string, string]} unit
+     * @typedef {[many: string, one: string, few: string, fractional?: string]} SlavicUnitForms
+     */
+
+    /**
+     * @internal
+     * @param {SlavicUnitForms} unit
      * @returns {(c: number) => string}
      */
     function slavicUnit(unit) {
       return function (c) {
         if (Math.floor(c) !== c) {
-          return unit[2];
+          return unit[3] || unit[2];
         }
         if (
           (c % 100 >= 5 && c % 100 <= 20) ||
@@ -1134,14 +1139,14 @@
      * Helper for generating Slavic languages.
      *
      * @internal
-     * @param {[string, string, string]} y
-     * @param {[string, string, string]} mo
-     * @param {[string, string, string]} w
-     * @param {[string, string, string]} d
-     * @param {[string, string, string]} h
-     * @param {[string, string, string]} m
-     * @param {[string, string, string]} s
-     * @param {[string, string, string]} ms
+     * @param {SlavicUnitForms} y
+     * @param {SlavicUnitForms} mo
+     * @param {SlavicUnitForms} w
+     * @param {SlavicUnitForms} d
+     * @param {SlavicUnitForms} h
+     * @param {SlavicUnitForms} m
+     * @param {SlavicUnitForms} s
+     * @param {SlavicUnitForms} ms
      * @returns {Language}
      */
     function slavicLanguage(y, mo, w, d, h, m, s, ms) {
