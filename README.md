@@ -375,6 +375,7 @@ Humanize Duration supports the following languages:
 | Italian              | `it`      |
 | Japanese             | `ja`      |
 | Kannada              | `kn`      |
+| Kazakh               | `kk`      |
 | Khmer                | `km`      |
 | Korean               | `ko`      |
 | Kurdish              | `ku`      |
