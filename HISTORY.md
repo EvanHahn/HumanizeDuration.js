@@ -1,3 +1,7 @@
+# Unreleased
+
+- fix: Arabic uses the same grammatical case for two weeks, days, and hours as for the other units (`أسبوعان`, `يومان`, `ساعتان`)
+
 # 3.36.1 / 2026-11-28
 
 - fix: Croatian uses the right plural form for counts such as 12, 21, and 22 (see [#244](https://github.com/EvanHahn/HumanizeDuration.js/pull/244))

@@ -140,13 +140,13 @@
             return ["شهر", "شهران", "أشهر"][getArabicForm(c)];
           },
           function (c) {
-            return ["أسبوع", "أسبوعين", "أسابيع"][getArabicForm(c)];
+            return ["أسبوع", "أسبوعان", "أسابيع"][getArabicForm(c)];
           },
           function (c) {
-            return ["يوم", "يومين", "أيام"][getArabicForm(c)];
+            return ["يوم", "يومان", "أيام"][getArabicForm(c)];
           },
           function (c) {
-            return ["ساعة", "ساعتين", "ساعات"][getArabicForm(c)];
+            return ["ساعة", "ساعتان", "ساعات"][getArabicForm(c)];
           },
           function (c) {
             return ["دقيقة", "دقيقتان", "دقائق"][getArabicForm(c)];
