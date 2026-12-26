@@ -85,6 +85,13 @@ describe("localized humanization", function () {
     }
   });
 
+  it("joins units with an attached و in Arabic", function () {
+    assert.strictEqual(
+      humanizeDuration(97320000, { language: "ar" }),
+      "١ يوم و٣ ساعات ودقيقتان"
+    );
+  });
+
   it("uses the right plural form for 5 or more weeks in Croatian", function () {
     // Weeks turn into months after 4 weeks with the default units, so these
     // counts aren't covered by the definitions file.
