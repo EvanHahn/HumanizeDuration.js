@@ -1170,7 +1170,7 @@
         return 1;
       }
       var lastTwoDigits = c % 100;
-      if (lastTwoDigits > 2 && lastTwoDigits < 11) {
+      if (Math.floor(c) === c && lastTwoDigits >= 3 && lastTwoDigits <= 10) {
         return 2;
       }
       return 0;
