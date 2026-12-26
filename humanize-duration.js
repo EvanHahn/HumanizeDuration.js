@@ -162,7 +162,7 @@
           ","
         ),
         {
-          delimiter: " ﻭ ",
+          delimiter: " و",
           _hideCountIf2: true,
           _digitReplacements: ["۰", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
         }

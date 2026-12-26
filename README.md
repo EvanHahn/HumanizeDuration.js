@@ -145,7 +145,7 @@ humanizeDuration(1600, { round: true });
 
 String to display between units.
 
-Default: `", "` in most languages, `" ﻭ "` for Arabic
+Default: `", "` in most languages, `" و"` for Arabic
 
 ```js
 humanizeDuration(22140000);
@@ -461,6 +461,7 @@ Lovingly made by [Evan Hahn](https://evanhahn.com/) with help from:
 - [MelnixDev](https://github.com/MelnixDev) for fixing rounding at half-unit boundaries
 - [Mradul Singh](https://github.com/bardrop) for fixing Croatian plural forms
 - [zzoraemon043](https://github.com/zzoraemon043) for fixing Slovenian plural forms
+- [Taha Ghula](https://github.com/tahaghula) for fixing the Arabic delimiter
 
 Licensed under the permissive [Unlicense](https://unlicense.org/). Enjoy!
 
