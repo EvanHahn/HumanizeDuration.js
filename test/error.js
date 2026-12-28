@@ -48,3 +48,8 @@ test("should throw if fallbacks configuration is invalid", () => {
   assert.throws(humanizingWith({ language: "es", fallbacks: null }), Error);
   assert.throws(humanizingWith({ language: "es", fallbacks: "en" }), Error);
 });
+
+test("throws an error when units is empty", () => {
+  assert.throws(() => humanizeDuration(1000, { units: [] }), Error);
+  assert.throws(() => humanizeDuration.humanizer({ units: [] })(1000), Error);
+});
