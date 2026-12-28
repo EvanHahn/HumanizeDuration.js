@@ -1260,6 +1260,33 @@
     }
 
     /**
+     * Like `assign`, but `undefined` values are treated as absent, so an
+     * explicitly-undefined option does not override a default. The
+     * `Options` type permits this, for example when spreading a partial
+     * config object. (`fallbacks` is the exception: it is validated
+     * separately and an explicit `undefined` still throws.)
+     *
+     * @internal
+     * @template T
+     * @param {T} destination
+     * @param {any} [source]
+     * @returns {T}
+     */
+    function assignDefined(destination, source) {
+      if (source) {
+        for (var prop in source) {
+          if (
+            has(source, prop) &&
+            (source[prop] !== void 0 || prop === "fallbacks")
+          ) {
+            /** @type {any} */ (destination)[prop] = source[prop];
+          }
+        }
+      }
+      return destination;
+    }
+
+    /**
      * @internal
      * @param {Pick<NormalizedOptions, "language" | "fallbacks" | "languages">} options
      * @throws {Error} Throws an error if language is not found.
@@ -1414,7 +1441,9 @@
       var largest =
         typeof options.largest === "number" ? options.largest : Infinity;
 
-      if (!units.length) return [];
+      if (!units.length) {
+        throw new Error("units must contain at least one unit");
+      }
 
       // Get the counts for each unit. Doesn't round or truncate anything.
       // For example, might create an object like `{ y: 7, m: 6, w: 0, d: 5, h: 23.99 }`.
@@ -1584,7 +1613,7 @@
           ms = Math.abs(ms);
 
           var options = /** @type {NormalizedOptions} */ (
-            assign({}, result, humanizerOptions || {})
+            assignDefined(assignDefined({}, result), humanizerOptions)
           );
 
           var pieces = getPieces(ms, options);
@@ -1593,9 +1622,8 @@
         }
       );
 
-      return assign(
-        result,
-        {
+      return assignDefined(
+        assign(result, {
           language: "en",
           spacer: " ",
           conjunction: "",
@@ -1613,7 +1641,7 @@
             s: 1000,
             ms: 1
           }
-        },
+        }),
         passedOptions
       );
     }
