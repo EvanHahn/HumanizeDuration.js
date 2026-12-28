@@ -350,6 +350,35 @@ describe("humanizer", function () {
     );
   });
 
+  it("treats undefined options as absent", function () {
+    const h = humanizer({
+      language: undefined,
+      spacer: undefined,
+      units: undefined,
+    });
+
+    assert.strictEqual(h(61000), "1 minute, 1 second");
+    assert.strictEqual(
+      humanizeDuration(61000, {
+        delimiter: undefined,
+        largest: undefined,
+        round: undefined,
+        language: undefined,
+        spacer: undefined,
+        units: undefined,
+      }),
+      "1 minute, 1 second"
+    );
+    // An undefined digitReplacements must not disable the language's own.
+    assert.strictEqual(
+      humanizeDuration(61000, {
+        digitReplacements: undefined,
+        language: "ar",
+      }),
+      humanizeDuration(61000, { language: "ar" })
+    );
+  });
+
   it("can replace digits", function () {
     const h = humanizer({
       digitReplacements: [
