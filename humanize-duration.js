@@ -550,30 +550,14 @@
         ","
       ),
       lv: language(
-        function (c) {
-          return getLatvianForm(c) ? "gads" : "gadi";
-        },
-        function (c) {
-          return getLatvianForm(c) ? "mēnesis" : "mēneši";
-        },
-        function (c) {
-          return getLatvianForm(c) ? "nedēļa" : "nedēļas";
-        },
-        function (c) {
-          return getLatvianForm(c) ? "diena" : "dienas";
-        },
-        function (c) {
-          return getLatvianForm(c) ? "stunda" : "stundas";
-        },
-        function (c) {
-          return getLatvianForm(c) ? "minūte" : "minūtes";
-        },
-        function (c) {
-          return getLatvianForm(c) ? "sekunde" : "sekundes";
-        },
-        function (c) {
-          return getLatvianForm(c) ? "milisekunde" : "milisekundes";
-        },
+        latvianUnit("gads", "gadi", "gadu"),
+        latvianUnit("mēnesis", "mēneši", "mēnešu"),
+        latvianUnit("nedēļa", "nedēļas", "nedēļu"),
+        latvianUnit("diena", "dienas", "dienu"),
+        latvianUnit("stunda", "stundas", "stundu"),
+        latvianUnit("minūte", "minūtes", "minūšu"),
+        latvianUnit("sekunde", "sekundes", "sekunžu"),
+        latvianUnit("milisekunde", "milisekundes", "milisekunžu"),
         ","
       ),
       mk: onesLanguage(
@@ -1238,14 +1222,26 @@
     }
 
     /**
-     * Helper function for Latvian.
+     * Latvian cardinal forms: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html#lv
      *
      * @internal
-     * @param {number} c
-     * @returns {boolean}
+     * @param {string} singular
+     * @param {string} plural
+     * @param {string} genitive
+     * @returns {(c: number) => string}
      */
-    function getLatvianForm(c) {
-      return c % 10 === 1 && c % 100 !== 11;
+    function latvianUnit(singular, plural, genitive) {
+      return function (c) {
+        if (Math.floor(c) !== c) {
+          // The 11–19 exception only applies to exactly two fractional digits.
+          var count = c.toString();
+          if (/\.1[1-9]$/.test(count)) return genitive;
+          return /1$/.test(count.split("e")[0]) ? singular : plural;
+        }
+        var lastTwo = c % 100;
+        if (c % 10 === 0 || (lastTwo >= 11 && lastTwo <= 19)) return genitive;
+        return c % 10 === 1 ? singular : plural;
+      };
     }
 
     /**

@@ -85,6 +85,21 @@ describe("localized humanization", function () {
     }
   });
 
+  it("uses Latvian forms for days and weeks without rolling into larger units", function () {
+    assert.strictEqual(
+      humanizeDuration(11 * week, { language: "lv", units: ["w"] }),
+      "11 nedēļu"
+    );
+    assert.strictEqual(
+      humanizeDuration(3 * week, { language: "lv", units: ["d"] }),
+      "21 diena"
+    );
+    assert.strictEqual(
+      humanizeDuration(10 * week, { language: "lv", units: ["d"] }),
+      "70 dienu"
+    );
+  });
+
   it("uses the right plural form for 5 or more weeks in Croatian", function () {
     // Weeks turn into months after 4 weeks with the default units, so these
     // counts aren't covered by the definitions file.
