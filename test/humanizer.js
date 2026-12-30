@@ -150,6 +150,43 @@ describe("humanizer", function () {
     assert.strictEqual(h(11834100000 + 1), "5 months");
   });
 
+  it("carries rounded totals across non-multiple units", function () {
+    const h = humanizer({ round: true });
+
+    assert.strictEqual(h(2629800000 - 400), "1 month");
+    assert.strictEqual(h(2629800000 - 1), "1 month");
+    assert.strictEqual(
+      h(2629800000 - 400, { units: ["mo", "d", "h", "m", "s"] }),
+      "1 month"
+    );
+    assert.strictEqual(h(31557600000 - 400), "1 year");
+    assert.strictEqual(h(31557600000 - 1), "1 year");
+    assert.strictEqual(
+      h(31557600000 - 400, { units: ["y", "mo", "d", "h", "m", "s"] }),
+      "1 year"
+    );
+    assert.strictEqual(
+      h(31557600000 - 501),
+      "11 months, 4 weeks, 2 days, 10 hours, 29 minutes, 59 seconds"
+    );
+    assert.strictEqual(
+      h(10000 - 0.4, {
+        units: ["y", "mo", "d", "h", "m", "s"],
+        unitMeasures: {
+          y: 10000,
+          mo: 4000,
+          w: 2000,
+          d: 1000,
+          h: 100,
+          m: 10,
+          s: 1,
+          ms: 1,
+        },
+      }),
+      "1 year"
+    );
+  });
+
   it('can do rounding with the "maxDecimalPoints" option', function () {
     var h = humanizer({ maxDecimalPoints: 2 });
 
