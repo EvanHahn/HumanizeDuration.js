@@ -1470,30 +1470,36 @@
         // This can be a little tricky if the last piece "bubbles up" to a larger
         // unit. For example, "3 days, 23.99 hours" should be rounded to "4 days".
         // It can also require multiple passes. For example, "6 days, 23.99 hours"
-        // should become "1 week".
+        // should become "1 week", and "11 months, 4 weeks, 2 days, 10 hours, 30 minutes"
+        // equals "1 year" even though a month is not an integer multiple of a week.
         for (i = units.length - 1; i >= 0; i--) {
           unitName = units[i];
           unitCount = /** @type {number} */ (unitCounts[unitName]);
 
           if (unitCount === 0) continue;
 
-          var rounded = Math.round(unitCount);
-          unitCounts[unitName] = rounded;
+          unitCounts[unitName] = Math.round(unitCount);
+          break;
+        }
 
-          if (i === 0) break;
-
-          var previousUnitName = units[i - 1];
-          var previousUnitMs = unitMeasures[previousUnitName];
-          var amountOfPreviousUnit = Math.floor(
-            (rounded * unitMeasures[unitName]) / previousUnitMs
-          );
-          if (amountOfPreviousUnit) {
-            unitCounts[previousUnitName] =
-              /** @type {number} */ (unitCounts[previousUnitName]) +
-              amountOfPreviousUnit;
-            unitCounts[unitName] = 0;
-          } else {
-            break;
+        // Re-decompose from the rounded total when finite so carries propagate
+        // across units that are not integer multiples of each other.
+        var totalRoundedMs = 0;
+        for (i = 0; i < units.length; i++) {
+          unitName = units[i];
+          unitCount = /** @type {number} */ (unitCounts[unitName]);
+          if (unitCount) {
+            totalRoundedMs += unitCount * unitMeasures[unitName];
+          }
+        }
+        if (isFinite(totalRoundedMs)) {
+          msRemaining = totalRoundedMs;
+          for (i = 0; i < units.length; i++) {
+            unitName = units[i];
+            var roundedUnitMs = unitMeasures[unitName];
+            unitCount = Math.floor(msRemaining / roundedUnitMs);
+            unitCounts[unitName] = unitCount;
+            msRemaining -= unitCount * roundedUnitMs;
           }
         }
       }
