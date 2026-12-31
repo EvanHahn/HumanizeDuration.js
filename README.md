@@ -365,6 +365,7 @@ Humanize Duration supports the following languages:
 | Farsi/Persian        | `fa`      |
 | Finnish              | `fi`      |
 | French               | `fr`      |
+| Georgian             | `ka`      |
 | German               | `de`      |
 | Greek                | `el`      |
 | Hebrew               | `he`      |
