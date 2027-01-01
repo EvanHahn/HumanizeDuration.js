@@ -258,14 +258,26 @@
         ","
       ),
       cy: language(
-        "flwyddyn",
-        "mis",
+        function (c) {
+          return ["flwyddyn", "flynedd", "blynedd", "mlynedd"][
+            getWelshYearForm(c)
+          ];
+        },
+        function (c) {
+          return c === 2 ? "fis" : "mis";
+        },
         "wythnos",
-        "diwrnod",
+        function (c) {
+          return c === 2 ? "ddiwrnod" : "diwrnod";
+        },
         "awr",
-        "munud",
+        function (c) {
+          return c === 2 ? "funud" : "munud";
+        },
         "eiliad",
-        "milieiliad"
+        function (c) {
+          return c === 2 ? "filieiliad" : "milieiliad";
+        }
       ),
       da: onesLanguage(
         ["år", "år"],
@@ -1246,6 +1258,26 @@
      */
     function getLatvianForm(c) {
       return c % 10 === 1 && c % 100 !== 11;
+    }
+
+    /**
+     * Helper function for Welsh years.
+     *
+     * @internal
+     * @param {number} c
+     * @returns {0 | 1 | 2 | 3}
+     */
+    function getWelshYearForm(c) {
+      if (c === 1) {
+        return 0;
+      }
+      if (c === 2) {
+        return 1;
+      }
+      if (c === 3 || c === 4 || c === 6) {
+        return 2;
+      }
+      return 3;
     }
 
     /**
