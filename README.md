@@ -367,6 +367,7 @@ Humanize Duration supports the following languages:
 | French               | `fr`      |
 | German               | `de`      |
 | Greek                | `el`      |
+| Gujarati             | `gu`      |
 | Hebrew               | `he`      |
 | Hindi                | `hi`      |
 | Hungarian            | `hu`      |
@@ -461,6 +462,7 @@ Lovingly made by [Evan Hahn](https://evanhahn.com/) with help from:
 - [MelnixDev](https://github.com/MelnixDev) for fixing rounding at half-unit boundaries
 - [Mradul Singh](https://github.com/bardrop) for fixing Croatian plural forms
 - [zzoraemon043](https://github.com/zzoraemon043) for fixing Slovenian plural forms
+- [Adarsh Singh](https://github.com/adarshxz) for Gujarati support
 
 Licensed under the permissive [Unlicense](https://unlicense.org/). Enjoy!
 
